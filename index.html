@@ -1006,6 +1006,92 @@ html,body{overscroll-behavior-y:auto!important}
 </style>
 
 
+<style id="ui-polish-12-orders-table">
+/* ================= جدول الطلبات ================= */
+.oc>:nth-child(1)::before{content:"الحالة"}
+.oc>:nth-child(2)::before{content:"العميل"}
+.oc>:nth-child(3)::before{content:"العنوان"}
+.oc>:nth-child(4)::before{content:"المنتج"}
+.oc>:nth-child(5)::before{content:"الكمية"}
+.oc>:nth-child(6)::before{content:"الإجمالي"}
+.oc .oc-qty .lbl,.oc .oc-total .lbl{display:none!important}
+.oc::before{display:none!important}
+
+/* ---------- الهاتف: كل طلب = جدول صغير (عنوان | قيمة) ---------- */
+@media(max-width:899px){
+  .ord-wrap{gap:18px!important}
+  .oc{
+    display:block!important;padding:0!important;margin:0;overflow:hidden;
+    background:#0d1230!important;
+    border:1.5px solid rgba(139,92,246,.55)!important;
+    border-top:6px solid var(--sc)!important;
+    border-radius:16px!important;
+    box-shadow:0 14px 30px -14px #000!important;
+  }
+  .oc>*{
+    display:flex!important;flex-wrap:wrap;align-items:center;gap:4px 10px;
+    min-height:50px;padding:0!important;margin:0!important;
+    border:0!important;border-bottom:1px solid rgba(139,92,246,.32)!important;
+    border-radius:0!important;background:none!important;box-shadow:none!important;min-width:0;
+  }
+  .oc>*::before{
+    flex:none;width:92px;align-self:stretch;display:flex;align-items:center;
+    padding:0 12px;background:rgba(139,92,246,.16);
+    border-inline-end:1px solid rgba(139,92,246,.32);
+    color:#A5B4FC;font-size:12.5px;font-weight:800;
+  }
+  .oc>*>*{margin:8px 0!important;min-width:0}
+  .oc>*>:last-child{margin-inline-end:12px!important}
+  .oc-ph{align-self:center!important}
+  .oc-addr svg{margin:0!important}
+  .oc-prod .oc-chips{margin-top:0!important}
+  .oc-qty b{font-size:18px}
+  .oc-total .oc-tv{justify-content:flex-start}
+  .oc-time{margin-inline-start:auto}
+  /* خانة الأزرار */
+  .oc>.oc-act{
+    display:grid!important;grid-template-columns:1.3fr 1fr 1fr;gap:8px;
+    padding:10px!important;border-bottom:0!important;background:rgba(139,92,246,.07)!important;
+  }
+  .oc>.oc-act::before{display:none!important}
+  .oc>.oc-act>*{margin:0!important}
+}
+
+/* ---------- الحاسوب: جدول حقيقي بسطر عناوين وخطوط ---------- */
+@media(min-width:900px){
+  .oc>*::before{display:none!important}
+  .oc-head,.oc{
+    grid-template-columns:150px minmax(150px,1.1fr) minmax(150px,1.2fr) minmax(190px,1.5fr) 74px 170px 250px!important;
+    gap:0!important;padding:0!important;
+  }
+  .oc-head{
+    background:linear-gradient(180deg,rgba(99,102,241,.4),rgba(99,102,241,.22));
+    border:1px solid rgba(139,92,246,.6);border-radius:14px 14px 0 0;
+    color:#E0E7FF!important;font-size:13px!important;
+  }
+  .oc-head>span{padding:13px 12px;border-inline-start:1px solid rgba(139,92,246,.4)}
+  .oc-head>span:first-child{border-inline-start:0}
+  .oc{
+    margin-top:-11px;align-items:stretch!important;
+    border:1px solid rgba(139,92,246,.45)!important;border-radius:0!important;
+    border-inline-start:5px solid var(--sc)!important;
+    background:rgba(16,20,52,.95)!important;box-shadow:none!important;
+    transition:background .15s;
+  }
+  .oc-head+.oc{margin-top:-10px}
+  .oc:nth-child(odd){background:rgba(22,27,68,.95)!important}
+  .oc:hover{background:rgba(44,40,110,.95)!important}
+  .oc:last-child{border-radius:0 0 14px 14px!important}
+  .oc>*{
+    padding:12px!important;margin:0!important;min-width:0;justify-content:center;
+    border-inline-start:1px solid rgba(139,92,246,.3)!important;
+    border-bottom:0!important;background:none!important;
+  }
+  .oc>:first-child{border-inline-start:0!important}
+  .oc>.oc-act{gap:8px;padding:10px!important}
+  .oc-total{background:none!important}
+}
+</style>
 </head>
 <body>
 <main><div id="root"></div></main>
