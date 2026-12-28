@@ -962,5 +962,11 @@ document.getElementById('exitClose').addEventListener('click', ()=> exitOverlay.
 document.getElementById('exitCta').addEventListener('click', ()=> exitOverlay.classList.remove('show'));
 exitOverlay.addEventListener('click', (e)=>{ if(e.target === exitOverlay) exitOverlay.classList.remove('show'); });
 </script>
+<!-- Vercel Web Analytics -->
+<script>
+window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<!-- End Vercel Web Analytics -->
 </body>
 </html>
